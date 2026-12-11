@@ -22,6 +22,9 @@ use App\Services\InventoryCostService;
 use App\Models\Inventory\Item as InventoryItem;
 use App\Models\Sales\CashSale;
 use App\Models\Sales\PosSale;
+use App\Models\ExpenseGroup;
+use App\Models\ExpenseRecord;
+use App\Models\ActivityLog;
 use Carbon\Carbon;
 
 
@@ -68,6 +71,9 @@ class DashboardController extends Controller
                 'watejaStooBreakdown' => [],
                 'watejaImeishaCount' => 0,
                 'kudumuImeishaCount' => 0,
+                'makundiCount' => 0,
+                'matumiziJumla' => 0.0,
+                'matukioCount' => 0,
             ]);
         }
 
@@ -96,6 +102,12 @@ class DashboardController extends Controller
             'watejaStooBreakdown' => $watejaStoo['breakdown'],
             'watejaImeishaCount' => $this->countInactiveBalances('customer_storage_balances', $companyId, $branchId),
             'kudumuImeishaCount' => $this->countInactiveBalances('permanent_storage_balances', $companyId, $branchId),
+            'makundiCount' => ExpenseGroup::where('company_id', $companyId)->count(),
+            'matumiziJumla' => (float) ExpenseRecord::query()
+                ->where('company_id', $companyId)
+                ->when($branchId, fn ($q) => $q->where('branch_id', $branchId))
+                ->sum('amount'),
+            'matukioCount' => ActivityLog::where('company_id', $companyId)->count(),
         ]);
     }
 

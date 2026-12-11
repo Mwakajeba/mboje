@@ -144,6 +144,9 @@ use App\Http\Controllers\BankAccountController;
 // use App\Http\Controllers\CashDepositController; // Controller missing - commented out
 use App\Http\Controllers\ProductionBatchController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ExpenseGroupController;
+use App\Http\Controllers\ExpenseRecordController;
+use App\Http\Controllers\SystemEventController;
 use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\JournalController;
 
@@ -222,6 +225,20 @@ Route::post('/send-email-otp', [OtpEmailController::class, 'sendOtpEmail'])->nam
 Route::get('/global-search', [\App\Http\Controllers\GlobalSearchController::class, 'search'])->middleware(['auth', 'throttle:search'])->name('global-search');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])->middleware(['auth', 'require.branch'])->name('dashboard');
+
+Route::middleware(['auth', 'require.branch'])->group(function () {
+    Route::get('/makundi-ya-matumizi', [ExpenseGroupController::class, 'index'])->name('expense-groups.index');
+    Route::post('/makundi-ya-matumizi', [ExpenseGroupController::class, 'store'])->name('expense-groups.store');
+    Route::get('/makundi-ya-matumizi/{expenseGroup}/hariri', [ExpenseGroupController::class, 'edit'])->name('expense-groups.edit');
+    Route::put('/makundi-ya-matumizi/{expenseGroup}', [ExpenseGroupController::class, 'update'])->name('expense-groups.update');
+    Route::delete('/makundi-ya-matumizi/{expenseGroup}', [ExpenseGroupController::class, 'destroy'])->name('expense-groups.destroy');
+
+    Route::get('/rekodi-matumizi', [ExpenseRecordController::class, 'index'])->name('expense-records.index');
+    Route::post('/rekodi-matumizi', [ExpenseRecordController::class, 'store'])->name('expense-records.store');
+    Route::delete('/rekodi-matumizi/{expenseRecord}', [ExpenseRecordController::class, 'destroy'])->name('expense-records.destroy');
+
+    Route::get('/matukio', [SystemEventController::class, 'index'])->name('system-events.index');
+});
 
 // Approval Queue
 Route::get('/approvals/queue', [App\Http\Controllers\ApprovalQueueController::class, 'index'])->middleware(['auth'])->name('approvals.queue');

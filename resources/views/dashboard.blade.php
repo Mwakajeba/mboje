@@ -157,6 +157,54 @@
 
         <div class="row g-3 mt-1">
             <div class="col-md-6">
+                <a href="{{ route('expense-groups.index') }}" class="text-decoration-none">
+                    <div class="card border-0 shadow-sm h-100 radius-10 dash-summary-card dash-link-card" style="border-left: 4px solid #fd7e14 !important">
+                        <div class="card-body d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="text-muted small text-uppercase">Makundi ya Matumizi</div>
+                                <div class="fs-5 fw-bold mt-1" style="color: #fd7e14">{{ (int) ($makundiCount ?? 0) }} makundi</div>
+                                <div class="small text-muted mt-1">Andika jina na maelezo ya kundi, mfano Umeme</div>
+                                <div class="small text-primary mt-2">Fungua makundi <i class="bx bx-right-arrow-alt"></i></div>
+                            </div>
+                            <span class="dash-icon" style="background: #fff1e6; color: #fd7e14"><i class="bx bx-category"></i></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-6">
+                <a href="{{ route('expense-records.index') }}" class="text-decoration-none">
+                    <div class="card border-0 shadow-sm h-100 radius-10 dash-summary-card dash-link-card" style="border-left: 4px solid #dc3545 !important">
+                        <div class="card-body d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="text-muted small text-uppercase">Rekodi Matumizi</div>
+                                <div class="fs-5 fw-bold text-danger mt-1">{{ number_format($matumiziJumla ?? 0, 2) }}</div>
+                                <div class="small text-muted mt-1">Chagua kundi, tarehe, kiasi na maelezo</div>
+                                <div class="small text-primary mt-2">Rekodi sasa <i class="bx bx-right-arrow-alt"></i></div>
+                            </div>
+                            <span class="dash-icon" style="background: #fde8ea; color: #dc3545"><i class="bx bx-receipt"></i></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="row g-3 mt-1">
+            <div class="col-md-6">
+                <a href="{{ route('system-events.index') }}" class="text-decoration-none">
+                    <div class="card border-0 shadow-sm h-100 radius-10 dash-summary-card dash-link-card" style="border-left: 4px solid #6f42c1 !important">
+                        <div class="card-body d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="text-muted small text-uppercase">Matukio katika mfumo</div>
+                                <div class="fs-5 fw-bold mt-1" style="color: #6f42c1">{{ number_format($matukioCount ?? 0) }} matukio</div>
+                                <div class="small text-muted mt-1">Fungua na uchague matukio ya toka lini mpaka lini</div>
+                                <div class="small text-primary mt-2">Angalia idadi <i class="bx bx-right-arrow-alt"></i></div>
+                            </div>
+                            <span class="dash-icon" style="background: #f3e8ff; color: #6f42c1"><i class="bx bx-history"></i></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-6">
                 <a href="{{ route('purchases.driver-trips.index') }}" class="text-decoration-none">
                     <div class="card border-0 shadow-sm h-100 radius-10 dash-summary-card dash-link-card" style="border-left: 4px solid #0d6efd !important">
                         <div class="card-body d-flex justify-content-between align-items-center">
