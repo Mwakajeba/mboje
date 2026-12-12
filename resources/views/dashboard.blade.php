@@ -3,6 +3,9 @@
 @section('title', __('app.dashboard'))
 
 @section('content')
+@php
+    $isMdDashboard = auth()->check() && auth()->user()->hasAnyRole(['md', 'Md', 'MD']);
+@endphp
 <div class="page-wrapper">
     <div class="page-content">
         <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
@@ -156,6 +159,7 @@
         </div>
 
         <div class="row g-3 mt-1">
+            @unless($isMdDashboard)
             <div class="col-md-6">
                 <a href="{{ route('expense-groups.index') }}" class="text-decoration-none">
                     <div class="card border-0 shadow-sm h-100 radius-10 dash-summary-card dash-link-card" style="border-left: 4px solid #fd7e14 !important">
@@ -171,6 +175,7 @@
                     </div>
                 </a>
             </div>
+            @endunless
             <div class="col-md-6">
                 <a href="{{ route('expense-records.index') }}" class="text-decoration-none">
                     <div class="card border-0 shadow-sm h-100 radius-10 dash-summary-card dash-link-card" style="border-left: 4px solid #dc3545 !important">
@@ -221,6 +226,7 @@
             </div>
         </div>
 
+        @unless($isMdDashboard)
         <div class="row g-3 mt-1">
             <div class="col-md-6">
                 <a href="{{ route('inventory.customer-storage.index', ['status' => 'inactive']) }}" class="text-decoration-none">
@@ -251,6 +257,7 @@
                 </a>
             </div>
         </div>
+        @endunless
     </div>
 </div>
 @endsection
