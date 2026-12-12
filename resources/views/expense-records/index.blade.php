@@ -27,11 +27,14 @@
                         <h6 class="mb-3">Matumizi mapya</h6>
 
                         @if($groups->isEmpty())
-                            <div class="alert alert-warning mb-0">
+                            <div class="alert alert-warning">
                                 Hakuna kundi bado.
                                 <a href="{{ route('expense-groups.index') }}">Unda kundi la matumizi</a>
                                 kwanza, mfano Umeme.
                             </div>
+                            <a href="{{ route('expense-records.report') }}" class="btn btn-outline-secondary">
+                                <i class="bx bx-file me-1"></i> Ripoti ya matumizi
+                            </a>
                         @else
                             @if ($errors->any())
                                 <div class="alert alert-danger">
@@ -71,6 +74,9 @@
                                 <button type="submit" class="btn btn-primary">
                                     <i class="bx bx-save me-1"></i> Hifadhi matumizi
                                 </button>
+                                <a href="{{ route('expense-records.report') }}" class="btn btn-outline-secondary ms-1">
+                                    <i class="bx bx-file me-1"></i> Ripoti ya matumizi
+                                </a>
                             </form>
                         @endif
                     </div>

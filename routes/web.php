@@ -235,6 +235,8 @@ Route::middleware(['auth', 'require.branch'])->group(function () {
 
     Route::get('/rekodi-matumizi', [ExpenseRecordController::class, 'index'])->name('expense-records.index');
     Route::post('/rekodi-matumizi', [ExpenseRecordController::class, 'store'])->name('expense-records.store');
+    Route::get('/rekodi-matumizi/ripoti', [ExpenseRecordController::class, 'report'])->name('expense-records.report');
+    Route::get('/rekodi-matumizi/ripoti/pdf', [ExpenseRecordController::class, 'reportPdf'])->name('expense-records.report.pdf');
     Route::delete('/rekodi-matumizi/{expenseRecord}', [ExpenseRecordController::class, 'destroy'])->name('expense-records.destroy');
 
     Route::get('/matukio', [SystemEventController::class, 'index'])->name('system-events.index');

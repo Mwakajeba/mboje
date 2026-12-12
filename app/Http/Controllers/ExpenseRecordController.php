@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\ExpenseGroup;
 use App\Models\ExpenseRecord;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Yajra\DataTables\DataTables;
@@ -59,6 +60,43 @@ class ExpenseRecordController extends Controller
         return redirect()
             ->route('expense-records.index')
             ->with('success', 'Matumizi yamerekodiwa.');
+    }
+
+    public function report(Request $request)
+    {
+        $pulled = $request->filled('date_from') || $request->filled('date_to');
+        $dateFrom = null;
+        $dateTo = null;
+        $records = collect();
+        $jumla = 0.0;
+
+        if ($pulled) {
+            [$dateFrom, $dateTo] = $this->validatedReportDates($request);
+            $records = $this->reportQuery($dateFrom, $dateTo)->get();
+            $jumla = (float) $records->sum('amount');
+        }
+
+        return view('expense-records.report', compact('pulled', 'dateFrom', 'dateTo', 'records', 'jumla'));
+    }
+
+    public function reportPdf(Request $request)
+    {
+        [$dateFrom, $dateTo] = $this->validatedReportDates($request);
+        $records = $this->reportQuery($dateFrom, $dateTo)->get();
+        $jumla = (float) $records->sum('amount');
+        $company = auth()->user()->company;
+
+        $pdf = Pdf::loadView('expense-records.report-pdf', compact(
+            'records',
+            'jumla',
+            'dateFrom',
+            'dateTo',
+            'company'
+        ))->setPaper('a4', 'portrait');
+
+        $fileName = 'ripoti-matumizi-'.$dateFrom.'-'.$dateTo.'.pdf';
+
+        return $pdf->download($fileName);
     }
 
     public function destroy(Request $request, ExpenseRecord $expenseRecord)
@@ -124,6 +162,35 @@ class ExpenseRecordController extends Controller
             })
             ->rawColumns(['action'])
             ->make(true);
+    }
+
+    private function validatedReportDates(Request $request): array
+    {
+        $data = $request->validate([
+            'date_from' => ['required', 'date'],
+            'date_to' => ['required', 'date', 'after_or_equal:date_from'],
+        ], [
+            'date_from.required' => 'Chagua tarehe ya kuanzia.',
+            'date_to.required' => 'Chagua tarehe ya mwisho.',
+            'date_to.after_or_equal' => 'Tarehe ya mwisho isiwe kabla ya tarehe ya kuanzia.',
+        ]);
+
+        return [$data['date_from'], $data['date_to']];
+    }
+
+    private function reportQuery(string $dateFrom, string $dateTo)
+    {
+        $companyId = $this->companyId();
+        $branchId = $this->branchId();
+
+        return ExpenseRecord::query()
+            ->with('group')
+            ->where('company_id', $companyId)
+            ->when($branchId, fn ($q) => $q->where('branch_id', $branchId))
+            ->whereDate('expense_date', '>=', $dateFrom)
+            ->whereDate('expense_date', '<=', $dateTo)
+            ->orderBy('expense_date')
+            ->orderBy('id');
     }
 
     private function companyId(): int

@@ -318,6 +318,21 @@
                                     </div>
                                 </div>
                             </div>
+
+                            <div class="col-md-6 col-lg-4 mb-4">
+                                <div class="card border-danger position-relative h-100">
+                                    <div class="card-body text-center d-flex flex-column">
+                                        <div class="mb-3">
+                                            <i class="bx bx-receipt fs-1 text-danger"></i>
+                                        </div>
+                                        <h5 class="card-title">Taarifa ya Matumizi</h5>
+                                        <p class="card-text flex-grow-1">Chagua tarehe ya kuanzia na ya mwisho, kisha vuta matumizi ya muda huo na uyapakue kwa PDF.</p>
+                                        <a href="{{ route('expense-records.report') }}" class="btn btn-danger mt-auto">
+                                            <i class="bx bx-calendar me-1"></i> Chagua tarehe
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
                             @endif
 
                             {{-- 2. Purchase Requisitions (hidden — uncomment when needed)
